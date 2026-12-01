@@ -33,8 +33,30 @@ async function render() {
   }
 }
 
+const STANDARD = { firmen: true, betraege: false, medizin: false, technik: true };
+
+/** „Was wird geschwärzt?“ – mit Windows-Programm stellt man das dort ein, sonst hier. */
+async function renderSchwaerzen(host) {
+  const eigene = (await chrome.storage.local.get({ schwaerzen: null })).schwaerzen || {};
+  const werte = { ...STANDARD, ...eigene, ...(host?.ok && host.schwaerzen ? host.schwaerzen : {}) };
+  for (const el of document.querySelectorAll("#schwaerzen [data-gruppe]")) {
+    el.checked = Boolean(werte[el.dataset.gruppe]);
+    el.disabled = Boolean(host?.ok);
+  }
+  $("schwaerzenText").textContent = host?.ok
+    ? "Angaben zur Person immer. Einstellen im Windows-Programm unter Einstellungen."
+    : "Angaben zur Person immer.";
+}
+$("schwaerzen").addEventListener("change", async (e) => {
+  const g = e.target.dataset?.gruppe;
+  if (!g) return;
+  const eigene = (await chrome.storage.local.get({ schwaerzen: null })).schwaerzen || {};
+  await chrome.storage.local.set({ schwaerzen: { ...STANDARD, ...eigene, [g]: e.target.checked } });
+});
+
 async function renderHost() {
   const r = await send({ type: "ping", fresh: true });
+  renderSchwaerzen(r);
   if (r?.ok) {
     $("hostDot").className = "dot ok";
     $("hostText").textContent = `Verbunden · Texterkennung: ${r.ocr || "fehlt"} · Gesichter: ${r.faces ? "ja" : "nein"}`;

@@ -99,6 +99,15 @@ test("Namen und Geburtsdaten wie in Python (tests/fixtures/namen.json)", () => {
   }
 });
 
+test("IP-Adressen lassen sich abschalten (z. B. für Server-Logs)", () => {
+  const log = "Verbindung von 192.168.10.24 abgelehnt, Herr Meier informiert";
+  const ips = (opt) => DW.scan(log, opt).filter((f) => f.kind === "IP_ADRESSE").length;
+  assert.strictEqual(ips(), 1, "Standard: an");
+  assert.strictEqual(ips({ firmen: true, betraege: false, medizin: false }), 1, "ohne Angabe: an (wie vorher)");
+  assert.strictEqual(ips({ technik: false }), 0, "aus");
+  assert.ok(DW.scan(log, { technik: false }).some((f) => f.kind === "PERSON"), "Personen bleiben geschützt");
+});
+
 test("Vorname allein bekommt den Platzhalter der Person", () => {
   const a = new DW.Anonymizer();
   assert.strictEqual(a.anonymize("Mia Schneider ist 7. Mia geht in die Kita, Thomas Schneider zahlt. Schneider ist einverstanden."),

@@ -122,3 +122,15 @@ def test_dateien(tmp_path: Path):
     d.save(str(tmp_path / "a.docx"))
     out = write_anonymized(tmp_path / "a.docx", Anonymizer())
     assert "Becker" not in extract_text(out) and "[TELEFON_1]" in extract_text(out)
+
+
+def test_ip_adressen_abschaltbar(tmp_path, monkeypatch):
+    """IP-Adressen: Standard an, in den Einstellungen abschaltbar (z. B. für Server-Logs). Personen bleiben geschützt."""
+    from datenwaechter import settings
+    monkeypatch.setenv("APPDATA", str(tmp_path))
+    log = "Verbindung von 192.168.10.24 abgelehnt, Herr Meier informiert"
+    ips = lambda **kw: [f.text for f in scan_text(log, **kw) if f.kind == "IP_ADRESSE"]  # noqa: E731
+    assert settings.schwaerzen()["technik"] is True and ips() == ["192.168.10.24"]
+    assert ips(gruppen={"firmen": True}) == ["192.168.10.24"], "ohne Angabe: an (wie vorher)"
+    settings.schwaerzen_speichern({**settings.schwaerzen(), "technik": False})
+    assert ips() == [] and any(f.kind == "PERSON" for f in scan_text(log))

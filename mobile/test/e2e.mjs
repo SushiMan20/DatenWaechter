@@ -370,6 +370,7 @@ try {
   assert.ok(await page.locator("#thema").isHidden(), "ohne Person keine Themen-Warnung");
   await page.click('.tabs [data-gehe="einstellungen"]');
   assert.ok(!(await page.isChecked("#opt-medizin")) && await page.isChecked("#opt-firmen"), "Standard: Medizin aus, Firmen an");
+  assert.ok(await page.isChecked("#opt-technik"), "Standard: IP-Adressen an");
   await page.check("#opt-medizin");
   await page.click('.tabs [data-gehe="pruefen"]');
   await page.waitForSelector(".fund");

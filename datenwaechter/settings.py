@@ -209,6 +209,7 @@ SCHWAERZEN_STANDARD = {
     "firmen": True,                  # Firmennamen, Kunden-/Vertrags-/Angebotsnummern, Aktenzeichen
     "betraege": False,               # Preise und Beträge (die KI braucht sie oft)
     "medizin": False,                # Diagnosen, ICD-Codes, Medikamente, Laborwerte
+    "technik": True,                 # IP-Adressen (aus: z. B. für Server-Logs)
     "themen_nur_mit_person": True,   # Gesundheit/Familie/Recht … nur melden, wenn eine Person erkennbar ist
 }
 _schwaerzen_cache: dict = {}

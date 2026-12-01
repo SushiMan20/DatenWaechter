@@ -167,7 +167,7 @@
     ["LABORWERT", "Laborwert",
       /(?<![\p{L}\p{N}_-])(?:CRP|PCT|Procalcitonin|Leukozyten|Leukos?|Erythrozyten|Erys?|Thrombozyten|Thrombos?|Hb|Hämoglobin|HbA1c|Hkt?|Hämatokrit|MCV|MCH|MCHC|TSH|fT3|fT4|Kreatinin|Krea|e?GFR|Harnstoff|Harnsäure|GOT|GPT|AST|ALT|GGT|γ-GT|LDH|CK(?:-MB)?|Troponin(?:\s?[IT])?|hsTnT|D-Dimere|INR|Quick|a?PTT|Ferritin|Transferrin|Vitamin\s?D3?|Vitamin\s?B12|Folsäure|Cholesterin|LDL|HDL|Triglyz?c?eride|Natrium|Kalium|Calcium|Magnesium|Phosphat|Glukose|Glucose|Blutzucker|BZ|Bilirubin|Albumin|Lipase|Amylase|PSA|NT-proBNP|BNP|IgE|IgG|IgM|BSG|Laktat|IL-6|CEA|AFP|HCG|Testosteron|Östradiol|Cortisol|Prolaktin|AMH)\s*[:=]?\s*(?:[<>≤≥]\s*)?\d+(?:[.,]\d+)?(?:\s?(?:k|tsd\.?|tausend))?(?:\s?(?:mg\/dl|mg\/l|g\/dl|g\/l|mmol\/l|µmol\/l|umol\/l|µg\/l|ng\/ml|ng\/l|pg\/ml|mU\/l|µU\/ml|U\/l|IU\/ml|\/µl|\/nl|G\/l|T\/l|%|fl|pg))?(?![\p{L}\p{N}_])/giu, MITTEL, { gruppe: "medizin" }],
     ["IP_ADRESSE", "IP-Adresse",
-      /(?<![\d.])(?:(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\.){3}(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(?![\d.])/g, NIEDRIG],
+      /(?<![\d.])(?:(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\.){3}(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(?![\d.])/g, NIEDRIG, { gruppe: "technik" }],
   ];
 
   function masked(f) {
@@ -198,7 +198,8 @@
       }
     }
     found.push(...namenFinden(text), ...firmen(text), ...kliniken(text), ...medikamente(text));
-    for (let i = found.length - 1; i >= 0; i--) if (found[i].gruppe && !optionen[found[i].gruppe]) found.splice(i, 1);
+    const an = (g) => (g in optionen ? optionen[g] : g === "technik");   // fehlt „technik“: an (wie scan_text)
+    for (let i = found.length - 1; i >= 0; i--) if (found[i].gruppe && !an(found[i].gruppe)) found.splice(i, 1);
     const personen = aufloesen(found).filter((f) => f.kind === "PERSON");
     found.push(...weitereNennungen(text, personen));   // „Schneider“ allein, nachdem „Thomas Schneider“ erkannt ist
     found.push(...geburtsdatenNachNamen(text, personen));   // „Albers (* 4.4.1997)“
@@ -464,7 +465,7 @@
     return out;
   }
   // ---------------------------------------------------------------- Firmen & Medikamente (wie datenwaechter/inhalte.py)
-  const OPTIONEN = { firmen: true, betraege: false, medizin: false, themen_nur_mit_person: true };
+  const OPTIONEN = { firmen: true, betraege: false, medizin: false, technik: true, themen_nur_mit_person: true };
   function setOptions(o) { for (const k of Object.keys(OPTIONEN)) if (o && typeof o[k] === "boolean") OPTIONEN[k] = o[k]; }
   const IDENTITAET = new Set(["PERSON", "ADRESSE", "GEBURTSDATUM", "EMAIL", "TELEFON", "IBAN", "KREDITKARTE", "STEUER_ID",
     "STEUERNUMMER", "SOZIALVERSICHERUNG", "KRANKENVERSICHERUNG", "AUSWEIS", "KFZ", "STANDORT", "KENNNUMMER", "GERAETE_ID"]);

@@ -6,6 +6,7 @@ so an eine KI; ein Arztbrief mit Name und Geburtsdatum nicht. Deshalb gilt:
 - Firmen & Kunden (Firmennamen, Kunden-/Vertrags-/Angebotsnummern, Aktenzeichen): Standard an
 - Preise & Beträge: Standard aus
 - Medizinische Inhalte (Diagnosen, ICD-Codes, Medikamente, Laborwerte): Standard aus
+- IP-Adressen: Standard an (aus z. B. für Server-Logs, die man mit der KI auswerten will)
 
 Dieselbe Logik steckt in extension/detectors.js (Browser-Erweiterung, Handy-App).
 """
@@ -16,7 +17,7 @@ import re
 
 from .detectors import MITTEL, Finding
 
-GRUPPEN = ("firmen", "betraege", "medizin")
+GRUPPEN = ("firmen", "betraege", "medizin", "technik")
 
 # Typen, die eine Person erkennbar machen (für „Themen-Warnung nur mit Person“)
 IDENTITAET = frozenset({

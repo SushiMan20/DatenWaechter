@@ -1,5 +1,11 @@
 # Änderungen
 
+## 1.7.2
+
+- **IP-Adressen abschaltbar:** Neuer Schalter „IP-Adressen“ unter *Was soll geschwärzt werden?* (Standard: an). Ausgeschaltet bleiben IPs stehen, z. B. wenn du Server-Logs mit der KI auswerten willst. Angaben zur Person werden weiter geschützt.
+- **Browser-Erweiterung selbst einstellbar:** Ohne Windows-Programm stellst du im Fenster der Erweiterung (Klick auf das Schild) ein, was geschwärzt wird. Mit Windows-Programm gilt wie bisher dessen Einstellung.
+- **Deinstallation:** Am Ende weist das Programm darauf hin, dass die Browser-Erweiterung im Browser weiterläuft, bis man sie unter `chrome://extensions` bzw. `edge://extensions` entfernt. Der Autostart wird jetzt immer entfernt, auch wenn er im Programm selbst eingeschaltet wurde, und laufende Verbindungen zur Erweiterung werden beendet.
+
 ## 1.7.1
 
 - **KI-Antworten kommen gestreamt:** Der Server schickt den Text Stück für Stück, statt erst am Ende alles auf einmal. So bleibt die Verbindung aktiv, und Proxys wie Cloudflare brechen lange Antworten nicht mehr nach etwa 100 Sekunden ab (Fehler 524), auch wenn das Modell lange nachdenkt. Gilt für KI-Aktionen, Inhalts-Check und Namenssuche, im Windows-Programm, in der Browser-Erweiterung und in der Handy-App.

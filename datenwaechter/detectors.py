@@ -24,7 +24,7 @@ class Finding:
     severity: int
     source: str = "regel"   # "regel" oder "ki"
     score: float = 1.0
-    gruppe: str = ""        # "" = Person (immer), sonst "firmen" | "betraege" | "medizin" (einstellbar)
+    gruppe: str = ""        # "" = Person (immer), sonst "firmen" | "betraege" | "medizin" | "technik" (einstellbar)
 
     @property
     def severity_label(self) -> str:
@@ -275,7 +275,7 @@ RULES: list[Rule] = [
                     r"mU/l|µU/ml|U/l|IU/ml|/µl|/nl|G/l|T/l|%|fl|pg))?(?![\w])"), MITTEL, tags=("medizin",)),
     Rule("IP_ADRESSE", "IP-Adresse",
          re.compile(r"(?<![\d.])(?:(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\.){3}(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(?![\d.])"),
-         NIEDRIG),
+         NIEDRIG, tags=("technik",)),
 ]
 
 
@@ -313,8 +313,9 @@ def scan_text(text: str, use_ki: bool = False, gruppen: dict | None = None, mode
     """Durchsucht Text nach sensiblen Daten.
 
     use_ki:  zusätzlich Namen über den eingestellten KI-Server suchen.
-    gruppen: welche einstellbaren Gruppen geschwärzt werden ({"firmen": True, "betraege": False, "medizin": False});
-             None = aus den Einstellungen. Angaben zur Person werden immer gesucht.
+    gruppen: welche einstellbaren Gruppen geschwärzt werden ({"firmen": True, "betraege": False, "medizin": False,
+             "technik": True}); None = aus den Einstellungen. Angaben zur Person werden immer gesucht.
+             Fehlt "technik" (IP-Adressen), gilt es als an – wie vor dem Schalter.
     modell:  lokales KI-Modell für Namen und Orte; None = wenn geladen und eingeschaltet.
     """
     from . import inhalte, namen
@@ -322,7 +323,7 @@ def scan_text(text: str, use_ki: bool = False, gruppen: dict | None = None, mode
         from .settings import schwaerzen
         gruppen = schwaerzen()
     found = [f for f in list(_rule_findings(text)) + namen.finde(text) + inhalte.finde(text)
-             if not f.gruppe or gruppen.get(f.gruppe)]
+             if not f.gruppe or gruppen.get(f.gruppe, f.gruppe == "technik")]
     from . import lokales_modell
     if modell or (modell is None and lokales_modell.aktiv()):
         found.extend(lokales_modell.erkennen(text))

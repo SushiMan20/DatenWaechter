@@ -221,8 +221,8 @@ eigene Aktionen und die Zuordnung liegen nur im Speicher des Handys. Die App lä
 
 ### Was soll geschwärzt werden?
 
-Einstellbar im Windows-Programm (*Einstellungen*) und in der Handy-App. Die Browser-Erweiterung übernimmt die Einstellung
-des Windows-Programms.
+Einstellbar im Windows-Programm (*Einstellungen*), in der Handy-App und im Fenster der Browser-Erweiterung. Ist das
+Windows-Programm installiert, übernimmt die Erweiterung dessen Einstellung.
 
 | Gruppe | Standard | Was |
 |---|---|---|
@@ -230,6 +230,7 @@ des Windows-Programms.
 | Firmen & Kunden | an | Firmen („Müller Bau GmbH“), Kliniken und Praxen, Kunden-, Vertrags-, Angebots- und Rechnungsnummern, USt-IdNr., Aktenzeichen |
 | Preise & Beträge | aus | „1.250,00 €“ |
 | Medizinische Inhalte | aus | Diagnosen, ICD-Codes, Medikamente, Laborwerte |
+| IP-Adressen | an | „192.168.0.10“ – ausschalten z. B. für Server-Logs |
 | Themen-Warnung nur mit Person | an | „Du lädst Gesundheitsdaten hoch“ nur, wenn auch jemand erkennbar ist |
 
 ### Wie gut erkennt er?
@@ -258,7 +259,8 @@ landen nicht im Repository).
 - **Wie zuverlässig ist die Namenserkennung?** Häufige Vornamen (deutsch und international) und Namen an typischen Stellen findet sie zuverlässig. Seltene Namen ohne Zusammenhang („Wenzeslaus“) erkennen das lokale KI-Modell oder der eigene KI-Server. Wörter, die auch Namen sein können („Ernst“, „Rose“, „August“, „Claude“), zählen nur mit Nachnamen oder in eindeutigem Zusammenhang. Die Liste steht in [`datenwaechter/vornamen.txt`](datenwaechter/vornamen.txt) und lässt sich erweitern.
 - **Desktop-Apps wie die ChatGPT- oder Claude-App?** Geschützt (Windows): Ziehst du eine Datei über das App-Fenster, legt sich eine Auffangfläche darüber – die Datei landet erst beim Datenwächter. Im Fenster „Datei öffnen“ der App hält er „Öffnen“, Enter und Doppelklick kurz an und prüft. Die App bekommt auf Wunsch nur die geschwärzte Fassung. Grenzen: Apps mit eigenem (nicht Windows-)Auswahlfenster; die App muss Einfügen von Dateien (Strg+V) können. Abschaltbar in den Einstellungen.
 - **Warum Entwicklermodus?** Die Erweiterung ist (noch) nicht im Chrome Web Store.
-- **Was wird nicht geschwärzt?** Gesundheitsangaben im Fließtext (außer Diagnosen, ICD-Codes, Medikamenten und Laborwerten, wenn *Medizinische Inhalte* an ist) lösen nur eine Warnung aus. Handschrift erkennt die Texterkennung kaum. Bilder *in* Word-Dateien werden nicht geprüft.
+- **Nach der Deinstallation wird trotzdem noch geschwärzt?** Das ist die Browser-Erweiterung: Sie gehört dem Browser und läuft weiter, bis du sie unter `chrome://extensions` bzw. `edge://extensions` entfernst.
+- **Was wird nicht geschwärzt?** Gesundheitsangaben im Fließtext (außer Diagnosen, ICD-Codes, Medikamenten und Laborwerten, wenn *Medizinische Inhalte* an ist) lösen nur eine Warnung aus. Handschrift erkennt die Texterkennung kaum. Text in Bildern *in* Word-Dateien wird nicht geprüft (Gesichter schon).
 - **Ist das eine Garantie?** Nein. Der Datenwächter ist eine Schutzschicht gegen Versehen. Er findet nicht jede persönliche Angabe (siehe Messung oben), Regeln und KI haben Lücken. Es gibt keine Gewähr, dass alle Daten erkannt, geschwärzt oder entfernt werden. Prüfe das Ergebnis, bevor du es hochlädst.
 
 ## Kommandozeile

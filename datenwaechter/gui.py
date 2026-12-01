@@ -293,6 +293,7 @@ class App:
         for key, text in (("firmen", "Firmen & Kunden (Firmennamen, Kunden-/Vertragsnummern, Aktenzeichen)"),
                           ("betraege", "Preise & Beträge"),
                           ("medizin", "Medizinische Inhalte (Diagnosen, ICD-Codes, Medikamente, Laborwerte)"),
+                          ("technik", "IP-Adressen (ausschalten z. B. für Server-Logs)"),
                           ("themen_nur_mit_person", "Themen wie Gesundheit, Familie, Recht nur melden, wenn eine "
                                                     "Person erkennbar ist")):
             schalter[key] = tk.BooleanVar(value=werte[key])

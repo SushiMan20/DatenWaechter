@@ -35,8 +35,10 @@
 
   const host = (request) => chrome.runtime.sendMessage({ type: "host", request }).catch((e) => ({ ok: false, error: String(e) }));
   const hostStatus = () => chrome.runtime.sendMessage({ type: "ping" }).catch(() => ({ ok: false }));
-  // „Was soll geschwärzt werden?“ kommt aus den Einstellungen des Windows-Programms (sonst Standard)
-  hostStatus().then((st) => { if (st?.ok && st.schwaerzen) DW.setOptions(st.schwaerzen); });
+  // „Was soll geschwärzt werden?“: aus dem Windows-Programm, wenn es verbunden ist – sonst aus dem Fenster der Erweiterung
+  chrome.storage.local.get({ schwaerzen: null }).then(({ schwaerzen }) => { if (schwaerzen) DW.setOptions(schwaerzen); })
+    .then(() => hostStatus()).then((st) => { if (st?.ok && st.schwaerzen) DW.setOptions(st.schwaerzen); });
+  chrome.storage.onChanged.addListener((c) => { if (c.schwaerzen?.newValue) DW.setOptions(c.schwaerzen.newValue); });
 
   function block(e) {
     e.preventDefault();

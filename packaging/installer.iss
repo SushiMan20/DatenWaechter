@@ -1,9 +1,9 @@
 ﻿; Installer für das fertige Windows-Programm (Inno Setup 6).
-; Bauen: iscc /DAppVersion=1.7.1 packaging\installer.iss   (vorher PyInstaller ausführen)
+; Bauen: iscc /DAppVersion=1.7.2 packaging\installer.iss   (vorher PyInstaller ausführen)
 ; Installiert ohne Admin-Rechte nach %LOCALAPPDATA%\Programs\Datenwaechter.
 
 #ifndef AppVersion
-  #define AppVersion "1.7.1"
+  #define AppVersion "1.7.2"
 #endif
 
 [Setup]
@@ -55,3 +55,18 @@ Filename: "{app}\Datenwaechter.exe"; Description: "Datenwächter jetzt starten";
 [UninstallRun]
 Filename: "{sys}\taskkill.exe"; Parameters: "/im Datenwaechter.exe /f"; Flags: runhidden; RunOnceId: "Beenden"
 Filename: "{app}\datenwaechter-cli.exe"; Parameters: "browser-bruecke --entfernen"; Flags: runhidden; RunOnceId: "Bruecke"
+Filename: "{sys}\taskkill.exe"; Parameters: "/im datenwaechter-cli.exe /f"; Flags: runhidden; RunOnceId: "BeendenCli"
+
+[Code]
+procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
+begin
+  if CurUninstallStep = usUninstall then
+    // „Mit Windows starten“ kann auch im Programm selbst eingeschaltet worden sein – dann kennt Setup den Eintrag nicht
+    RegDeleteValue(HKEY_CURRENT_USER, 'Software\Microsoft\Windows\CurrentVersion\Run', 'Datenwaechter');
+  if CurUninstallStep = usPostUninstall then
+    // Die Browser-Erweiterung gehört dem Browser: Sie prüft weiter, bis man sie dort entfernt
+    SuppressibleMsgBox('Der Datenwächter ist entfernt.' + #13#10#13#10 +
+      'Falls du die Browser-Erweiterung geladen hast: Sie läuft im Browser weiter und prüft dort weiter, ' +
+      'bis du sie entfernst. Dazu chrome://extensions (bzw. edge://extensions) öffnen und beim Datenwächter ' +
+      'auf „Entfernen“ klicken.', mbInformation, MB_OK, IDOK);
+end;

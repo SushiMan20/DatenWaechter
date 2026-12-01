@@ -42,7 +42,8 @@ def _texte() -> list[str]:
 
 @pytest.mark.skipif(not shutil.which("node"), reason="Node.js fehlt")
 @pytest.mark.parametrize("gruppen", [{"firmen": True, "betraege": False, "medizin": False},
-                                     {"firmen": True, "betraege": True, "medizin": True}])
+                                     {"firmen": True, "betraege": True, "medizin": True},
+                                     {"firmen": False, "betraege": False, "medizin": False, "technik": False}])
 def test_python_und_javascript_finden_dasselbe(gruppen):
     texte = _texte()
     lauf = subprocess.run(["node", "-e", JS, str(ROOT / "extension" / "detectors.js")],

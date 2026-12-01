@@ -87,6 +87,7 @@ jobs:
           Start-Sleep -Seconds 3
           if (Test-Path "$app\Datenwaechter.exe") { throw "Deinstallation unvollständig" }
           if (Test-Path "HKCU:\Software\Google\Chrome\NativeMessagingHosts\de.datenwaechter.host") { throw "Browser-Brücke nicht entfernt" }
+          if (Get-ItemProperty "HKCU:\Software\Microsoft\Windows\CurrentVersion\Run" -Name Datenwaechter -ErrorAction SilentlyContinue) { throw "Autostart nicht entfernt" }
           "### Installer\n\n✔ still installiert (mit Autostart + Browser-Brücke), Programm geprüft, sauber deinstalliert" | Out-File $env:GITHUB_STEP_SUMMARY -Append -Encoding utf8
           exit 0
 

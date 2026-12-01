@@ -255,6 +255,8 @@ print(len(detect(Image.open(io.BytesIO(base64.b64decode(${JSON.stringify(e.b64)}
   assert.ok((await num("geprueft")) >= 6 && (await num("gewarnt")) >= 6 && (await num("anonymisiert")) >= 4,
     `Zähler: ${await num("geprueft")}/${await num("gewarnt")}/${await num("anonymisiert")}`);
   assert.match(await popup.textContent("#aiText"), /test-modell/);
+  const ipSchalter = await popup.$eval('#schwaerzen [data-gruppe="technik"]', (e) => ({ an: e.checked, gesperrt: e.disabled }));
+  assert.deepStrictEqual(ipSchalter, { an: true, gesperrt: true }, "mit Windows-Programm: dort einstellen");
   if (shotDir) await popup.screenshot({ path: path.join(shotDir, "popup-aktiv.png") });
   await popup.click("#switch");
   await popup.waitForFunction(() => document.getElementById("title").textContent === "Schutz pausiert");
